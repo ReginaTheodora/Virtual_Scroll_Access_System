@@ -1,0 +1,84 @@
+
+plugins {
+    id 'java'
+    id 'application'
+    id 'jacoco'
+}
+
+group = 'vsas'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // IMP2: International phone number validation
+    implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.0'
+
+    // D4: allow to open pdf file in preview
+    implementation 'org.apache.pdfbox:pdfbox:3.0.8'
+
+    // JUnit 5
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Compile for Java 17 so it works on anyone's JDK 17+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+application {
+    mainClass = 'vsas.App'
+}
+
+// Lets the CLI read keyboard input when started with `./gradlew run`
+tasks.named('run') {
+    standardInput = System.in
+}
+
+// IMP2: Launch the GUI with all runtime dependencies,
+// including libphonenumber, using ./gradlew runGui
+tasks.register('runGui', JavaExec) {
+    group = 'application'
+    description = 'Run the VSAS Swing GUI'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'vsas.gui.GuiLauncher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+    finalizedBy jacocoTestReport   // always generate coverage after tests
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true    // used by Jenkins
+        html.required = true   // open build/reports/jacoco/test/html/index.html
+    }
+}
+
+// Fails the build if line coverage drops below 75% (assignment requirement)
+jacocoTestCoverageVerification {
+    dependsOn jacocoTestReport
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                minimum = 0.75
+            }
+        }
+    }
+}
+
+check.dependsOn jacocoTestCoverageVerification
