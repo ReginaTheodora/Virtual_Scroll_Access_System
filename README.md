@@ -26,10 +26,6 @@ Built by a four-person Scrum team for SOFT2412 (Agile Software Development Pract
 - Delete users, along with their scrolls
 - View upload and download statistics
 
-**Data**
-- All users and scrolls are saved to disk and reloaded on start-up
-- Safe updates: when a file is replaced, the old file is deleted only after the save succeeds
-
 ---
 
 ## 🛠️ Tech stack
@@ -42,22 +38,20 @@ Built by a four-person Scrum team for SOFT2412 (Agile Software Development Pract
 
 - **560+ JUnit tests** covering both the services and the GUI screens
 - **75% minimum line coverage**, enforced by JaCoCo (the build fails if coverage drops)
-- **Jenkins CI pipeline:** Checkout → Build → Test → Coverage → Package, triggered automatically on new commits
-- Clean separation of concerns: GUI screens only handle input and display, and all logic lives in service classes, so it can be unit tested without a GUI
+- **Jenkins CI pipeline:** Checkout → Build → Test → Coverage → Package
+- GUI screens only handle input and display, and all logic lives in service classes, so it can be unit tested without a GUI
 
 ---
 
 ## 🙋‍♀️ My contributions
 
-I was a core developer across three sprints. My work included:
+I was a core developer on the team. My work included:
 
-- **Admin panel:** let admins create users and admins (B2), and delete users together with their scrolls so a reused ID can't take over old files (B3)
-- **Edit scroll:** built the edit-your-own-scroll feature, then extended it to let uploaders replace a scroll's file, with ownership checks and rollback if saving fails
-- **Any-file upload:** allowed any binary file type to be uploaded as a scroll
-- **Data persistence:** implemented saving and loading of user and scroll data, then made it more reliable
-- **Guest experience:** displayed the logged-in user's name and role in the header, and showed guests a clear message that downloading requires logging in
-- **Testing & CI:** raised test coverage across the admin statistics and scroll screens, and set up the team's **Jenkins** pipeline
-- **Scrum:** drafted sprint task allocations and story point estimates, and set up the GitHub Project board
+- **Admin: create users (B2):** let admins create new users and admins
+- **Admin: delete users (B3):** let admins delete users along with their scrolls
+- **Guest download message (IMP-9):** showed guests a clear message that downloading requires logging in
+- **Edit scroll:** fixed the edit-your-own-scroll feature
+- **Scrum:** drafted the Sprint 2 task allocation and story point estimates, and set up the team's GitHub Project board
 
 ---
 
@@ -81,8 +75,6 @@ I was a core developer across three sprints. My work included:
 ./gradlew jacocoTestReport                  # generate the coverage report
 ./gradlew jacocoTestCoverageVerification    # fail if line coverage < 75%
 ```
-- Test report: `build/reports/tests/test/index.html`
-- Coverage report: `build/reports/jacoco/test/html/index.html`
 
 ---
 
